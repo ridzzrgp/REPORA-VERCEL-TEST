@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "express",
+  "buildCommand": "npm run build && mkdir -p public/assets && cp -R dist/assets/. public/assets/ && cp dist/index.html public/index.html",
+  "functions": {
+    "server.ts": {
+      "includeFiles": "dist/index.html",
+      "maxDuration": 60
+    }
+  }
+}

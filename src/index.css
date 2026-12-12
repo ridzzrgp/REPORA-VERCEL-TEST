@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #242622;
+  background: #f5f5f2;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; margin: 0; }
+body { background: #f5f5f2; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+/* Repora workspace frame */
+.repora-shell { min-height: 100vh; background: #f5f5f2; color: #242622; }
+.repora-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 45; width: 248px; padding: 28px 18px 20px; background: #fff; border-right: 1px solid #e8e8e3; display: flex; flex-direction: column; }
+.repora-brand { display: flex; align-items: center; gap: 11px; padding: 0 8px; border: 0; background: transparent; color: inherit; text-align: left; }
+.repora-brand-icon { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; border-radius: 12px; background: #f0f0ec; border: 1px solid #e7e7e1; overflow: hidden; }
+.repora-brand-icon img { width: 29px; height: 29px; object-fit: contain; }
+.repora-brand strong { display: block; font-size: 21px; line-height: 1.1; font-weight: 800; letter-spacing: -.9px; }
+.repora-brand small { display: block; margin-top: 4px; color: #96978f; font-size: 8px; letter-spacing: 1.35px; font-weight: 700; }
+.repora-sidebar-label { padding: 42px 11px 13px; color: #a2a39c; font-size: 9px; letter-spacing: 1.5px; font-weight: 800; }
+.repora-side-nav { display: grid; gap: 5px; }
+.repora-nav-item { min-height: 45px; width: 100%; display: flex; align-items: center; gap: 13px; padding: 0 13px; border: 0; border-radius: 11px; background: transparent; color: #72746d; font-size: 12px; font-weight: 600; text-align: left; transition: background .16s ease, color .16s ease; }
+.repora-nav-item:hover { color: #242622; background: #f6f6f2; }
+.repora-nav-item.active { color: #191a17; background: #eeeeea; }
+.repora-nav-item em { min-width: 19px; height: 19px; display: grid; place-items: center; margin-left: auto; border-radius: 6px; background: #deded7; color: #4c4e46; font-size: 10px; font-style: normal; }
+.repora-sidebar-bottom { margin-top: auto; }
+.repora-connected-card { display: flex; align-items: center; gap: 10px; padding: 13px 12px; background: #f7f7f4; border: 1px solid #ecece7; border-radius: 13px; }
+.repora-online-dot, .home-account-line i { width: 7px; height: 7px; border-radius: 99px; background: #4c9b70; box-shadow: 0 0 0 3px #dceee2; }
+.repora-connected-card strong { display: block; font-size: 10px; font-weight: 700; }
+.repora-connected-card small { display: block; margin-top: 3px; color: #92948b; font-size: 10px; }
+.repora-sidebar-credit { padding: 17px 6px 0; color: #9b9d95; font-size: 10px; }
+.repora-sidebar-credit span { padding: 0 4px; }
+.repora-main-column { min-height: 100vh; margin-left: 248px; display: flex; flex-direction: column; }
+.repora-topbar { height: 74px; flex: 0 0 74px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 0 clamp(22px, 4vw, 54px); background: rgba(255,255,255,.84); border-bottom: 1px solid #e9e9e4; backdrop-filter: blur(18px); position: sticky; top: 0; z-index: 35; }
+.repora-page-heading span { display: block; margin-bottom: 4px; color: #a0a198; font-size: 8px; font-weight: 800; letter-spacing: 1.5px; }
+.repora-page-heading strong { display: block; color: #242622; font-size: 14px; font-weight: 750; }
+.repora-top-actions { display: flex; align-items: center; gap: 12px; }
+.repora-icon-button { width: 37px; height: 37px; display: grid; place-items: center; background: #f7f7f4; color: #686a62; border: 1px solid #e8e8e2; border-radius: 11px; }
+.repora-icon-button:hover { background: #ecece7; color: #22241f; }
+.repora-account-wrap { position: relative; }
+.repora-account-button { min-height: 39px; display: flex; align-items: center; gap: 9px; padding: 4px 11px 4px 5px; background: #fff; border: 1px solid #e7e7e1; border-radius: 12px; color: #3f413b; font-size: 11px; font-weight: 650; }
+.repora-account-button img, .repora-account-menu img { width: 27px; height: 27px; object-fit: cover; border-radius: 50%; }
+.repora-account-menu { position: absolute; top: calc(100% + 9px); right: 0; z-index: 60; width: 238px; padding: 8px; border: 1px solid #e5e5df; background: #fff; border-radius: 15px; box-shadow: 0 18px 55px #24251d1a; }
+.repora-menu-caption { padding: 8px 9px 9px; color: #a2a39b; font-size: 8px; letter-spacing: 1.25px; font-weight: 800; }
+.repora-account-menu button { width: 100%; display: flex; align-items: center; gap: 9px; padding: 9px; border: 0; border-radius: 9px; background: transparent; color: #5c5e56; font-size: 11px; text-align: left; }
+.repora-account-menu button:hover, .repora-account-menu button.selected { background: #f4f4f0; color: #242622; }
+.repora-account-menu button span { flex: 1; }
+.repora-account-menu button i { width: 7px; height: 7px; border-radius: 50%; background: #529b72; }
+.repora-menu-divider { height: 1px; margin: 6px 4px; background: #ededE7; }
+.repora-content { width: 100%; max-width: 1500px; flex: 1; padding: 34px clamp(22px, 4vw, 54px) 52px; margin: 0 auto; }
+.repora-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px clamp(22px, 4vw, 54px) 23px; border-top: 1px solid #e8e8e3; color: #a0a198; font-size: 9px; }
+.repora-footer strong { color: #6b6d65; }
+.repora-mobile-brand, .repora-mobile-nav { display: none; }
+
+/* Home screen */
+.home-page { max-width: 1200px; margin: 0 auto; }
+.home-hero { min-height: 350px; position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); overflow: hidden; border: 1px solid #e4e4de; border-radius: 23px; background: #fff; }
+.home-hero-copy { position: relative; z-index: 1; padding: clamp(28px, 4vw, 50px); }
+.home-kicker { display: flex; align-items: center; gap: 8px; color: #85877f; font-size: 9px; font-weight: 800; letter-spacing: 1.5px; }
+.home-kicker span { width: 7px; height: 7px; border-radius: 50%; background: #4a8e69; }
+.home-hero h1 { margin: 22px 0 14px; color: #20221e; font-size: clamp(34px, 4.5vw, 54px); line-height: 1.02; letter-spacing: -2.8px; font-weight: 820; }
+.home-hero h1 em { color: #77796f; font-style: normal; }
+.home-hero-copy > p { max-width: 500px; color: #777970; font-size: 13px; line-height: 1.8; }
+.home-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+.home-primary-action, .home-secondary-action { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 15px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+.home-primary-action { color: #fff; background: #242621; border: 1px solid #242621; }
+.home-primary-action:hover { background: #41433b; }
+.home-secondary-action { color: #56584f; background: #f7f7f4; border: 1px solid #e8e8e2; }
+.home-account-line { display: flex; align-items: center; gap: 8px; margin-top: 30px; color: #85877e; font-size: 10px; }
+.home-account-line img { width: 19px; height: 19px; border-radius: 50%; }
+.home-account-line strong { color: #43453e; }
+.home-account-line button { padding: 0; border: 0; background: transparent; color: #3f7557; font-size: 10px; font-weight: 750; }
+.home-hero-art { min-height: 280px; position: relative; display: grid; place-items: center; background: #f0f0eb; overflow: hidden; }
+.home-art-orbit { position: absolute; width: 275px; height: 275px; border: 1px solid #d9d9d0; border-radius: 50%; }
+.home-art-orbit.orbit-two { width: 205px; height: 205px; border-style: dashed; }
+.home-art-card { position: relative; z-index: 2; width: 205px; height: 134px; display: flex; align-items: center; gap: 13px; padding: 20px; border: 1px solid #deded6; border-radius: 17px; background: #fff; box-shadow: 0 18px 45px #24251a17; transform: rotate(-5deg); }
+.home-art-card img { width: 48px; height: 48px; object-fit: contain; padding: 7px; background: #f1f1ed; border-radius: 12px; }
+.home-art-card strong { display: block; color: #272922; font-size: 20px; font-weight: 850; letter-spacing: -1px; }
+.home-art-card span { display: block; margin-top: 3px; color: #97998f; font-size: 8px; letter-spacing: .5px; }
+.home-art-chip { position: absolute; z-index: 3; display: flex; align-items: center; gap: 6px; padding: 8px 10px; color: #5d6259; background: #fff; border: 1px solid #e0e0d9; border-radius: 10px; font-size: 9px; font-weight: 700; box-shadow: 0 8px 22px #26271d10; }
+.chip-public { left: 10%; top: 22%; }.chip-private { right: 7%; bottom: 23%; }
+.home-art-code { position: absolute; right: 9%; top: 9%; display: grid; gap: 7px; transform: rotate(7deg); color: #9a9b92; font: 9px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.home-art-code span:first-child { color: #5c8069; }
+.home-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 31px 1px 14px; }
+.home-section-heading span { color: #9a9c92; font-size: 8px; letter-spacing: 1.4px; font-weight: 800; }
+.home-section-heading h2 { margin: 5px 0 0; color: #292b25; font-size: 21px; font-weight: 780; letter-spacing: -.7px; }
+.home-section-heading button { display: inline-flex; align-items: center; gap: 5px; border: 0; background: transparent; color: #777970; font-size: 10px; font-weight: 700; }
+.home-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.home-feature-card { position: relative; min-height: 148px; padding: 18px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; background: #fff; border: 1px solid #e6e6df; border-radius: 15px; color: #292b25; transition: transform .15s ease, border-color .15s ease; }
+.home-feature-card:hover { transform: translateY(-2px); border-color: #c9c9bf; }
+.feature-icon { width: 35px; height: 35px; display: grid; place-items: center; margin-bottom: 14px; border-radius: 10px; background: #f1f1ed; color: #55584f; }
+.home-feature-card strong { font-size: 12px; font-weight: 750; }
+.home-feature-card p { margin: 6px 22px 0 0; color: #85877e; font-size: 10px; line-height: 1.6; }
+.home-feature-card > svg { position: absolute; right: 17px; top: 19px; color: #a4a69d; }
+.home-bottom-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; padding: 16px 18px; border: 1px solid #e7e7e0; border-radius: 14px; background: #f0f0eb; }
+.home-bottom-strip > div { display: flex; align-items: center; gap: 9px; color: #6c6e65; }
+.home-bottom-strip svg { flex: 0 0 auto; }
+.home-bottom-strip strong, .home-bottom-strip small { display: block; }
+.home-bottom-strip strong { color: #505249; font-size: 9px; }
+.home-bottom-strip small { margin-top: 3px; color: #96988e; font-size: 8px; line-height: 1.4; }
+.home-developer-mark { width: 20px; height: 20px; display: grid; place-items: center; border: 1px solid #d4d5cc; border-radius: 7px; color: #64665c; font-size: 10px; font-weight: 800; }
+
+/* Repository manager additions */
+.repo-filter-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.repo-filter-tabs { display: inline-flex; gap: 3px; padding: 4px; border: 1px solid #e5e5df; border-radius: 11px; background: #f0f0ec; }
+.repo-filter-tabs button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border: 0; border-radius: 8px; background: transparent; color: #777970; font-size: 10px; font-weight: 700; }
+.repo-filter-tabs button.active { background: #fff; color: #292b25; box-shadow: 0 1px 3px #24251a12; }
+.repo-filter-tabs button span { min-width: 17px; height: 17px; display: grid; place-items: center; border-radius: 5px; background: #e9e9e3; color: #777970; font-size: 9px; }
+.repo-select-visible { padding: 7px 10px; background: transparent; border: 0; color: #777970; font-size: 10px; font-weight: 700; }
+.repo-bulk-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 15px; border: 1px solid #deded5; border-radius: 13px; background: #eeeee8; }
+.repo-bulk-toolbar strong, .repo-bulk-toolbar span { display: block; }
+.repo-bulk-toolbar strong { color: #34362f; font-size: 11px; }
+.repo-bulk-toolbar span { margin-top: 3px; color: #888a80; font-size: 9px; }
+.repo-bulk-actions { display: flex; gap: 7px; }
+.repo-bulk-cancel, .repo-bulk-delete { display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px; border-radius: 9px; font-size: 10px; font-weight: 700; }
+.repo-bulk-cancel { border: 1px solid #deded5; background: #fff; color: #686a61; }
+.repo-bulk-delete { border: 1px solid #d24a43; background: #c94c43; color: #fff; }
+.repo-card { border-radius: 15px !important; border-color: #e5e5df !important; }
+.repo-card.selected { border-color: #77796e !important; background: #f5f5f1 !important; }
+.repo-select-checkbox { width: 16px; height: 16px; accent-color: #3e5948; cursor: pointer; }
+.bulk-delete-modal { background: #fff; border-color: #e5e5df; }
+.bulk-delete-list { max-height: 170px; overflow: auto; padding: 6px 12px; background: #f7f7f4; border: 1px solid #e8e8e1; border-radius: 12px; }
+.bulk-delete-list > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid #e9e9e3; color: #4f5149; font-size: 10px; }
+.bulk-delete-list > div:last-child { border-bottom: 0; }
+.bulk-delete-list small { color: #999b92; font-size: 9px; }
+
+/* Dark theme */
+html[data-theme="dark"] { color-scheme: dark; background: #111315; }
+html[data-theme="dark"] body, html[data-theme="dark"] .repora-shell { background: #111315 !important; color: #e7e8e3; }
+html[data-theme="dark"] .repora-sidebar { background: #171a1d; border-color: #292e32; }
+html[data-theme="dark"] .repora-brand-icon, html[data-theme="dark"] .home-art-card img { background: #e9e9e4; border-color: #444840; }
+html[data-theme="dark"] .repora-brand-icon img, html[data-theme="dark"] .home-art-card img { filter: none; }
+html[data-theme="dark"] .repora-nav-item { color: #9b9f98; }
+html[data-theme="dark"] .repora-nav-item:hover, html[data-theme="dark"] .repora-nav-item.active { color: #f0f1ec; background: #292e31; }
+html[data-theme="dark"] .repora-nav-item em { background: #3a403d; color: #d4d7d0; }
+html[data-theme="dark"] .repora-connected-card { background: #202529; border-color: #30373a; }
+html[data-theme="dark"] .repora-connected-card strong { color: #e5e7e0; }
+html[data-theme="dark"] .repora-topbar { background: rgba(23,26,29,.91); border-color: #292e32; }
+html[data-theme="dark"] .repora-page-heading strong { color: #e7e8e3; }
+html[data-theme="dark"] .repora-icon-button, html[data-theme="dark"] .repora-account-button { background: #202529; border-color: #353b3e; color: #c7cbc4; }
+html[data-theme="dark"] .repora-icon-button:hover { background: #30373a; color: #fff; }
+html[data-theme="dark"] .repora-account-menu { background: #1b2023; border-color: #363d40; box-shadow: 0 18px 55px #0008; }
+html[data-theme="dark"] .repora-account-menu button { color: #c0c5bd; }
+html[data-theme="dark"] .repora-account-menu button:hover, html[data-theme="dark"] .repora-account-menu button.selected { background: #2c3336; color: #fff; }
+html[data-theme="dark"] .repora-menu-divider { background: #343b3e; }
+html[data-theme="dark"] .repora-footer { border-color: #292e32; color: #777e78; }
+html[data-theme="dark"] .repora-footer strong { color: #c0c4bd; }
+html[data-theme="dark"] .home-hero { background: #1a1e21; border-color: #303639; }
+html[data-theme="dark"] .home-hero h1, html[data-theme="dark"] .home-section-heading h2 { color: #eef0e9; }
+html[data-theme="dark"] .home-hero h1 em { color: #a9afa4; }
+html[data-theme="dark"] .home-hero-copy > p, html[data-theme="dark"] .home-account-line { color: #9ca39a; }
+html[data-theme="dark"] .home-account-line strong { color: #e4e7df; }
+html[data-theme="dark"] .home-hero-art, html[data-theme="dark"] .home-bottom-strip { background: #242a2c; }
+html[data-theme="dark"] .home-art-orbit { border-color: #444c49; }
+html[data-theme="dark"] .home-art-card, html[data-theme="dark"] .home-art-chip { background: #31383a; border-color: #4a5251; color: #d6dad2; }
+html[data-theme="dark"] .home-art-card strong { color: #f0f1eb; }
+html[data-theme="dark"] .home-art-card span, html[data-theme="dark"] .home-art-code { color: #9ea59d; }
+html[data-theme="dark"] .home-primary-action { background: #e5e7df; color: #20231f; border-color: #e5e7df; }
+html[data-theme="dark"] .home-secondary-action { background: #292f31; color: #d6d9d2; border-color: #3d4546; }
+html[data-theme="dark"] .home-section-heading button { color: #a9afa6; }
+html[data-theme="dark"] .home-feature-card { background: #1b2023; border-color: #30383a; color: #e7e9e2; }
+html[data-theme="dark"] .home-feature-card p, html[data-theme="dark"] .home-bottom-strip small { color: #979f97; }
+html[data-theme="dark"] .feature-icon { background: #2c3335; color: #d3d8cf; }
+html[data-theme="dark"] .home-bottom-strip { border-color: #343d3e; }
+html[data-theme="dark"] .home-bottom-strip strong { color: #d7dbd3; }
+html[data-theme="dark"] .home-bottom-strip > div { color: #aeb5ac; }
+html[data-theme="dark"] .home-developer-mark { color: #d1d6ce; border-color: #4a5350; }
+html[data-theme="dark"] .repo-filter-tabs { background: #242a2d; border-color: #384044; }
+html[data-theme="dark"] .repo-filter-tabs button { color: #a4aaa2; }
+html[data-theme="dark"] .repo-filter-tabs button.active { background: #3a4243; color: #f0f1eb; }
+html[data-theme="dark"] .repo-filter-tabs button span { background: #4a5351; color: #e1e5dd; }
+html[data-theme="dark"] .repo-select-visible { color: #aab0a8; }
+html[data-theme="dark"] .repo-bulk-toolbar { background: #282f31; border-color: #414a49; }
+html[data-theme="dark"] .repo-bulk-toolbar strong { color: #e2e5de; }
+html[data-theme="dark"] .repo-bulk-toolbar span { color: #a3aaa1; }
+html[data-theme="dark"] .repo-bulk-cancel { background: #343b3d; border-color: #495151; color: #d8dcd4; }
+html[data-theme="dark"] .repo-card.selected { background: #242b2d !important; }
+html[data-theme="dark"] .bulk-delete-modal { background: #1b2023; border-color: #3b4445; }
+html[data-theme="dark"] .bulk-delete-list { background: #242b2d; border-color: #3b4445; }
+html[data-theme="dark"] .bulk-delete-list > div { border-color: #37403f; color: #d5dad2; }
+html[data-theme="dark"] .bulk-delete-list small { color: #a1aaa0; }
+
+/* Legacy feature screens inherit the selected color scheme. */
+html[data-theme="dark"] :where(.bg-white) { background-color: #1b2023 !important; }
+html[data-theme="dark"] :where(.bg-\[\#FAFAFA\]) { background-color: #111315 !important; }
+html[data-theme="dark"] :where(.bg-slate-50) { background-color: #242a2d !important; }
+html[data-theme="dark"] :where(.bg-slate-100, .bg-slate-100\/80) { background-color: #2b3235 !important; }
+html[data-theme="dark"] :where(.bg-slate-200, .hover\:bg-slate-200:hover) { background-color: #394143 !important; }
+html[data-theme="dark"] :where(.text-slate-900, .text-slate-800) { color: #e9ece5 !important; }
+html[data-theme="dark"] :where(.text-slate-700, .text-slate-600) { color: #c0c6be !important; }
+html[data-theme="dark"] :where(.text-slate-500, .text-slate-400) { color: #9aa39a !important; }
+html[data-theme="dark"] :where(.border-slate-200, .border-slate-200\/70, .border-slate-200\/80, .border-slate-200\/90, .border-slate-100, .border-slate-100\/60) { border-color: #343c3f !important; }
+html[data-theme="dark"] :where(input, textarea, select) { background-color: #202629; color: #edf0e8; border-color: #3c4548; }
+html[data-theme="dark"] :where(input::placeholder, textarea::placeholder) { color: #7e8981; }
+html[data-theme="dark"] :where(.hover\:bg-slate-50:hover) { background-color: #2a3134 !important; }
+html[data-theme="dark"] :where(.text-indigo-600) { color: #b9c1b8 !important; }
+html[data-theme="dark"] :where(.bg-indigo-50) { background-color: #303936 !important; }
+html[data-theme="dark"] :where(.prose p, .prose li) { color: #c2c8c0; }
+html[data-theme="dark"] :where(.prose h1, .prose h2, .prose h3, .prose strong) { color: #ecefe8; }
+html[data-theme="dark"] :where(.prose code) { color: #d3d9d0; background: #2a3233; }
+
+@media (max-width: 900px) {
+  .repora-sidebar { width: 218px; }
+  .repora-main-column { margin-left: 218px; }
+  .home-hero { grid-template-columns: minmax(0, 1fr) minmax(220px, .7fr); }
+}
+@media (max-width: 700px) {
+  .repora-sidebar { display: none; }
+  .repora-main-column { margin-left: 0; padding-bottom: 76px; }
+  .repora-topbar { height: 62px; flex-basis: 62px; padding: 0 16px; }
+  .repora-page-heading { display: none; }
+  .repora-mobile-brand { display: flex; align-items: center; gap: 8px; color: #272922; font-size: 18px; letter-spacing: -.8px; }
+  .repora-mobile-brand .repora-brand-icon { width: 31px; height: 31px; flex-basis: 31px; border-radius: 9px; }
+  .repora-mobile-brand .repora-brand-icon img { width: 23px; height: 23px; }
+  .repora-account-button { padding-right: 8px; }
+  .repora-account-button span { max-width: 85px; overflow: hidden; text-overflow: ellipsis; }
+  .repora-content { padding: 22px 15px 32px; }
+  .repora-footer { padding: 13px 16px 18px; font-size: 8px; }
+  .repora-mobile-nav { position: fixed; inset: auto 10px 10px; z-index: 80; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 7px; border: 1px solid #e2e2dc; border-radius: 17px; background: rgba(255,255,255,.94); box-shadow: 0 10px 35px #26271d18; backdrop-filter: blur(16px); }
+  .repora-mobile-nav button { min-width: 0; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: 11px; background: transparent; color: #8a8c83; font-size: 8px; font-weight: 700; }
+  .repora-mobile-nav button.active { color: #252720; background: #eeeeea; }
+  .mobile-theme-icon { display: flex; }
+  html[data-theme="dark"] .repora-mobile-brand { color: #eef0e9; }
+  html[data-theme="dark"] .repora-mobile-nav { background: rgba(27,32,35,.95); border-color: #3a4344; box-shadow: 0 10px 35px #0006; }
+  html[data-theme="dark"] .repora-mobile-nav button { color: #a5ada5; }
+  html[data-theme="dark"] .repora-mobile-nav button.active { color: #f0f2eb; background: #394142; }
+  .home-hero { grid-template-columns: 1fr; }
+  .home-hero-art { min-height: 215px; }
+  .home-hero h1 { font-size: clamp(34px, 10vw, 47px); letter-spacing: -2px; }
+  .home-feature-grid { grid-template-columns: 1fr; }
+  .home-feature-card { min-height: 125px; }
+  .home-bottom-strip { grid-template-columns: 1fr; }
+  .home-section-heading h2 { font-size: 18px; }
+  .repo-bulk-toolbar { align-items: flex-start; flex-direction: column; }
+  .repo-bulk-actions { width: 100%; }
+  .repo-bulk-actions button { flex: 1; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
