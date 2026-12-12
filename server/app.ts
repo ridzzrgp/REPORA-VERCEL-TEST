@@ -480,7 +480,7 @@ app.post('/api/delete/paths', async (req, res) => {
         if (Array.isArray(data) || !['file', 'symlink', 'submodule'].includes(data.type)) {
           return res.status(409).json({ error: `File "${selected.path}" sudah berubah atau tidak ditemukan. Segarkan daftar file lalu coba lagi.` });
         }
-        const mode = data.mode === '100755' || data.mode === '120000' || data.mode === '160000' ? data.mode : '100644';
+        const mode: '100644' | '120000' | '160000' = data.type === 'symlink' ? '120000' : data.type === 'submodule' ? '160000' : '100644';
         const type = data.type === 'submodule' ? 'commit' : 'blob';
         treeEntries.push({ path: selected.path, mode, type, sha: null });
       }
